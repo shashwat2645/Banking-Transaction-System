@@ -1,0 +1,44 @@
+2026-11-29 21:48:26.222 [background-preinit] INFO  [traceId=N/A] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-11-29 21:48:26.239 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 21.0.13.1 with PID 41072 (/Users/shashwat/Documents/banking-transaction-system/target/classes started by shashwat in /Users/shashwat/Documents/banking-transaction-system)
+2026-11-29 21:48:26.239 [restartedMain] DEBUG [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-11-29 21:48:26.240 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-29 21:48:26.254 [restartedMain] INFO  [traceId=N/A] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-29 21:48:26.254 [restartedMain] INFO  [traceId=N/A] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-29 21:48:26.472 [restartedMain] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-29 21:48:26.496 [restartedMain] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 19 ms. Found 4 JPA repository interfaces.
+2026-11-29 21:48:26.679 [restartedMain] INFO  [traceId=N/A] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-29 21:48:26.685 [restartedMain] INFO  [traceId=N/A] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-29 21:48:26.685 [restartedMain] INFO  [traceId=N/A] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-29 21:48:26.686 [restartedMain] INFO  [traceId=N/A] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-29 21:48:26.698 [restartedMain] INFO  [traceId=N/A] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 444 ms
+2026-11-29 21:48:26.717 [restartedMain] DEBUG [traceId=N/A] c.b.b.c.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-11-29 21:48:26.761 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-29 21:48:26.785 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-11-29 21:48:26.920 [restartedMain] INFO  [traceId=N/A] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-29 21:48:26.935 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-29 21:48:27.002 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@352a8342
+2026-11-29 21:48:27.003 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-29 21:48:27.041 [restartedMain] INFO  [traceId=N/A] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/banking_system]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.4
+	Default catalog/schema: banking_system/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-29 21:48:27.389 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-29 21:48:27.445 [restartedMain] INFO  [traceId=N/A] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 21:48:27.473 [restartedMain] INFO  [traceId=N/A] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-29 21:48:27.759 [restartedMain] WARN  [traceId=N/A] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-29 21:48:27.878 [restartedMain] INFO  [traceId=N/A] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-11-29 21:48:27.885 [restartedMain] INFO  [traceId=N/A] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-11-29 21:48:27.887 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 1.82 seconds (process running for 2.349)
+2026-11-29 21:48:31.320 [SpringApplicationShutdownHook] INFO  [traceId=N/A] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-29 21:48:31.325 [tomcat-shutdown] INFO  [traceId=N/A] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-11-29 21:48:31.328 [SpringApplicationShutdownHook] INFO  [traceId=N/A] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-29 21:48:31.330 [SpringApplicationShutdownHook] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-29 21:48:31.331 [SpringApplicationShutdownHook] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.

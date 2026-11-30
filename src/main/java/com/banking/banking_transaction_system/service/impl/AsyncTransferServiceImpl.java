@@ -8,6 +8,7 @@ import com.banking.banking_transaction_system.dto.response.TransferExecutionResu
 import com.banking.banking_transaction_system.dto.response.TransferResponse;
 import com.banking.banking_transaction_system.service.AccountService;
 import com.banking.banking_transaction_system.service.AsyncTransferService;
+import lombok.extern.slf4j.Slf4j;
 import org.springframework.beans.factory.annotation.Qualifier;
 import org.springframework.stereotype.Service;
 
@@ -15,6 +16,7 @@ import java.util.List;
 import java.util.concurrent.CompletableFuture;
 import java.util.concurrent.ExecutorService;
 
+@Slf4j
 @Service
 public class AsyncTransferServiceImpl implements AsyncTransferService {
 
@@ -30,6 +32,9 @@ public class AsyncTransferServiceImpl implements AsyncTransferService {
 
     @Override
     public CompletableFuture<TransferResponse> executeAsyncTransfer(String idempotencyKey, TransferRequest request) {
+        log.info("Submitting async transfer task: fromAccount={}, toAccount={}, idempotencyKey={}",
+                request.getFromAccountNumber(), request.getToAccountNumber(), idempotencyKey);
+
         return CompletableFuture.supplyAsync(
                 () -> accountService.transfer(idempotencyKey, request),
                 executorService
@@ -39,15 +44,14 @@ public class AsyncTransferServiceImpl implements AsyncTransferService {
     @Override
     public BatchTransferResponse executeBatchTransfersConcurrently(BatchTransferRequest batchRequest) {
         long startTime = System.currentTimeMillis();
-
         List<BatchTransferItem> items = batchRequest.getTransfers();
 
-        // Submit each transfer task concurrently to the ExecutorService
+        log.info("Starting concurrent batch transfer: totalItems={}", items.size());
+
         List<CompletableFuture<TransferExecutionResult>> futures = items.stream()
                 .map(item -> CompletableFuture.supplyAsync(() -> processItem(item), executorService))
                 .toList();
 
-        // Wait for all concurrent futures to finish
         CompletableFuture.allOf(futures.toArray(new CompletableFuture[0])).join();
 
         List<TransferExecutionResult> results = futures.stream()
@@ -57,6 +61,9 @@ public class AsyncTransferServiceImpl implements AsyncTransferService {
         int successCount = (int) results.stream().filter(TransferExecutionResult::isSuccess).count();
         int failedCount = results.size() - successCount;
         long duration = System.currentTimeMillis() - startTime;
+
+        log.info("Completed batch transfer: total={}, success={}, failed={}, durationMs={}",
+                items.size(), successCount, failedCount, duration);
 
         return BatchTransferResponse.builder()
                 .totalSubmitted(items.size())
@@ -69,6 +76,9 @@ public class AsyncTransferServiceImpl implements AsyncTransferService {
 
     private TransferExecutionResult processItem(BatchTransferItem item) {
         String threadName = Thread.currentThread().getName();
+        log.debug("Worker thread [{}] picked up batch item with idempotencyKey={}",
+                threadName, item.getIdempotencyKey());
+
         try {
             TransferRequest transferRequest = TransferRequest.builder()
                     .fromAccountNumber(item.getFromAccountNumber())
@@ -89,6 +99,9 @@ public class AsyncTransferServiceImpl implements AsyncTransferService {
                     .build();
 
         } catch (Exception ex) {
+            log.warn("Batch transfer item failed on thread [{}]: idempotencyKey={}, reason={}",
+                    threadName, item.getIdempotencyKey(), ex.getMessage());
+
             return TransferExecutionResult.builder()
                     .idempotencyKey(item.getIdempotencyKey())
                     .fromAccountNumber(item.getFromAccountNumber())
