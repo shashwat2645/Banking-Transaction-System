@@ -1,24 +1,465 @@
-2026-11-29 21:48:26.222 [background-preinit] INFO  [traceId=N/A] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
-2026-11-29 21:48:26.239 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 21.0.13.1 with PID 41072 (/Users/shashwat/Documents/banking-transaction-system/target/classes started by shashwat in /Users/shashwat/Documents/banking-transaction-system)
-2026-11-29 21:48:26.239 [restartedMain] DEBUG [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Running with Spring Boot v4.2.0, Spring v7.1.0
-2026-11-29 21:48:26.240 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
-2026-11-29 21:48:26.254 [restartedMain] INFO  [traceId=N/A] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
-2026-11-29 21:48:26.254 [restartedMain] INFO  [traceId=N/A] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
-2026-11-29 21:48:26.472 [restartedMain] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
-2026-11-29 21:48:26.496 [restartedMain] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 19 ms. Found 4 JPA repository interfaces.
-2026-11-29 21:48:26.679 [restartedMain] INFO  [traceId=N/A] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
-2026-11-29 21:48:26.685 [restartedMain] INFO  [traceId=N/A] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
-2026-11-29 21:48:26.685 [restartedMain] INFO  [traceId=N/A] o.a.catalina.core.StandardService - Starting service [Tomcat]
-2026-11-29 21:48:26.686 [restartedMain] INFO  [traceId=N/A] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
-2026-11-29 21:48:26.698 [restartedMain] INFO  [traceId=N/A] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 444 ms
-2026-11-29 21:48:26.717 [restartedMain] DEBUG [traceId=N/A] c.b.b.c.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
-2026-11-29 21:48:26.761 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
-2026-11-29 21:48:26.785 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
-2026-11-29 21:48:26.920 [restartedMain] INFO  [traceId=N/A] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
-2026-11-29 21:48:26.935 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
-2026-11-29 21:48:27.002 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@352a8342
-2026-11-29 21:48:27.003 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
-2026-11-29 21:48:27.041 [restartedMain] INFO  [traceId=N/A] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+2026-11-30 14:29:24.430 [background-preinit] INFO  [traceId=N/A] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-11-30 14:29:24.444 [main] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplicationTests - Starting BankingTransactionSystemApplicationTests using Java 21.0.13.1 with PID 51218 (started by shashwat in /Users/shashwat/Documents/banking-transaction-system)
+2026-11-30 14:29:24.445 [main] DEBUG [traceId=N/A] c.b.b.BankingTransactionSystemApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-11-30 14:29:24.445 [main] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-11-30 14:29:24.650 [main] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30 14:29:24.671 [main] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 17 ms. Found 4 JPA repository interfaces.
+2026-11-30 14:29:24.790 [main] WARN  [traceId=N/A] o.s.w.c.s.GenericWebApplicationContext - Exception encountered during context initialization - cancelling refresh attempt: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+2026-11-30 14:29:24.797 [main] INFO  [traceId=N/A] o.s.b.a.l.ConditionEvaluationReportLogger - 
+
+Error starting ApplicationContext. To display the condition evaluation report re-run your application with 'debug' enabled.
+2026-11-30 14:29:24.803 [main] ERROR [traceId=N/A] o.s.boot.SpringApplication - Application run failed
+org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:978)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:622)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:309)
+	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$2(SpringBootContextLoader.java:143)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46)
+	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1454)
+	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:588)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:143)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:102)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:247)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(DefaultCacheAwareContextLoaderDelegate.java:167)
+	at org.springframework.test.context.cache.DefaultContextCache.put(DefaultContextCache.java:214)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:160)
+	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:128)
+	at org.springframework.test.context.web.ServletTestExecutionListener.setUpRequestContextIfNecessary(ServletTestExecutionListener.java:200)
+	at org.springframework.test.context.web.ServletTestExecutionListener.prepareTestInstance(ServletTestExecutionListener.java:139)
+	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:260)
+	at org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(SpringExtension.java:245)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$1(ClassBasedTestDescriptor.java:423)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(ClassBasedTestDescriptor.java:428)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$0(ClassBasedTestDescriptor.java:422)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:422)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(ClassBasedTestDescriptor.java:334)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:333)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(ClassBasedTestDescriptor.java:322)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(ClassBasedTestDescriptor.java:321)
+	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:27)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:127)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:126)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:110)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:198)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:322)
+	... 101 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1229)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1710)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791)
+	... 111 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653)
+	... 125 common frames omitted
+Caused by: java.lang.IllegalArgumentException: 'url' must start with "jdbc"
+	at org.springframework.util.Assert.isTrue(Assert.java:117)
+	at org.springframework.boot.jdbc.DatabaseDriver.fromJdbcUrl(DatabaseDriver.java:304)
+	at org.springframework.boot.jdbc.autoconfigure.DataSourceProperties.findDriverClassName(DataSourceProperties.java:181)
+	at org.springframework.boot.jdbc.autoconfigure.DataSourceProperties.determineDriverClassName(DataSourceProperties.java:165)
+	at org.springframework.boot.jdbc.autoconfigure.PropertiesJdbcConnectionDetails.getDriverClassName(PropertiesJdbcConnectionDetails.java:39)
+	at org.springframework.boot.jdbc.autoconfigure.DataSourceConfiguration.createDataSource(DataSourceConfiguration.java:51)
+	at org.springframework.boot.jdbc.autoconfigure.DataSourceConfiguration$Hikari.dataSource(DataSourceConfiguration.java:116)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155)
+	... 128 common frames omitted
+2026-11-30 14:29:24.805 [main] WARN  [traceId=N/A] o.s.test.context.TestContextManager - Caught exception while allowing TestExecutionListener [org.springframework.test.context.web.ServletTestExecutionListener] to prepare test instance [com.banking.banking_transaction_system.BankingTransactionSystemApplicationTests@5d7f8467]
+java.lang.IllegalStateException: Failed to load ApplicationContext for [WebMergedContextConfiguration@62e73ab6 testClass = com.banking.banking_transaction_system.BankingTransactionSystemApplicationTests, locations = [], classes = [com.banking.banking_transaction_system.BankingTransactionSystemApplication], contextInitializerClasses = [], activeProfiles = [], propertySourceDescriptors = [], propertySourceProperties = ["org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true"], contextCustomizers = [org.springframework.boot.test.context.PropertyMappingContextCustomizer@0, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@37f21974, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@63cd604c, org.springframework.boot.test.autoconfigure.OnFailureConditionReportContextCustomizerFactory$OnFailureConditionReportContextCustomizer@6a1d204a, org.springframework.test.context.support.DynamicPropertiesContextCustomizer@0, org.springframework.boot.webmvc.test.autoconfigure.WebDriverContextCustomizer@6e9319f, org.springframework.boot.web.server.context.SpringBootTestRandomPortContextCustomizer@389adf1d, org.springframework.boot.test.context.SpringBootTestAnnotation@675aaeb], resourceBasePath = "src/main/webapp", contextLoader = org.springframework.boot.test.context.SpringBootContextLoader, parent = null]
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(DefaultCacheAwareContextLoaderDelegate.java:195)
+	at org.springframework.test.context.cache.DefaultContextCache.put(DefaultContextCache.java:214)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:160)
+	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:128)
+	at org.springframework.test.context.web.ServletTestExecutionListener.setUpRequestContextIfNecessary(ServletTestExecutionListener.java:200)
+	at org.springframework.test.context.web.ServletTestExecutionListener.prepareTestInstance(ServletTestExecutionListener.java:139)
+	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:260)
+	at org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(SpringExtension.java:245)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$1(ClassBasedTestDescriptor.java:423)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(ClassBasedTestDescriptor.java:428)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$0(ClassBasedTestDescriptor.java:422)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:422)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(ClassBasedTestDescriptor.java:334)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:333)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(ClassBasedTestDescriptor.java:322)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(ClassBasedTestDescriptor.java:321)
+	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:27)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:127)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:126)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:110)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'entityManagerFactory' defined in class path resource [org/springframework/boot/hibernate/autoconfigure/HibernateJpaConfiguration.class]: Failed to initialize dependency 'dataSourceScriptDatabaseInitializer' of LoadTimeWeaverAware bean 'entityManagerFactory': Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:335)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203)
+	at org.springframework.context.support.AbstractApplicationContext.finishBeanFactoryInitialization(AbstractApplicationContext.java:978)
+	at org.springframework.context.support.AbstractApplicationContext.refresh(AbstractApplicationContext.java:622)
+	at org.springframework.boot.SpringApplication.refresh(SpringApplication.java:742)
+	at org.springframework.boot.SpringApplication.refreshContext(SpringApplication.java:431)
+	at org.springframework.boot.SpringApplication.run(SpringApplication.java:309)
+	at org.springframework.boot.test.context.SpringBootContextLoader.lambda$loadContext$2(SpringBootContextLoader.java:143)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:58)
+	at org.springframework.util.function.ThrowingSupplier.get(ThrowingSupplier.java:46)
+	at org.springframework.boot.SpringApplication.withHook(SpringApplication.java:1454)
+	at org.springframework.boot.test.context.SpringBootContextLoader$ContextLoaderHook.run(SpringBootContextLoader.java:588)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:143)
+	at org.springframework.boot.test.context.SpringBootContextLoader.loadContext(SpringBootContextLoader.java:102)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContextInternal(DefaultCacheAwareContextLoaderDelegate.java:247)
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.lambda$loadContext$0(DefaultCacheAwareContextLoaderDelegate.java:167)
+	... 86 common frames omitted
+Caused by: org.springframework.beans.factory.UnsatisfiedDependencyException: Error creating bean with name 'dataSourceScriptDatabaseInitializer' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceInitializationAutoConfiguration.class]: Unsatisfied dependency expressed through method 'dataSourceScriptDatabaseInitializer' parameter 0: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:804)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:546)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:198)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:322)
+	... 101 common frames omitted
+Caused by: org.springframework.beans.factory.BeanCreationException: Error creating bean with name 'dataSource' defined in class path resource [org/springframework/boot/jdbc/autoconfigure/DataSourceConfiguration$Hikari.class]: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:657)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiateUsingFactoryMethod(ConstructorResolver.java:645)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.instantiateUsingFactoryMethod(AbstractAutowireCapableBeanFactory.java:1358)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBeanInstance(AbstractAutowireCapableBeanFactory.java:1190)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.doCreateBean(AbstractAutowireCapableBeanFactory.java:563)
+	at org.springframework.beans.factory.support.AbstractAutowireCapableBeanFactory.createBean(AbstractAutowireCapableBeanFactory.java:523)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.lambda$doGetBean$0(AbstractBeanFactory.java:346)
+	at org.springframework.beans.factory.support.DefaultSingletonBeanRegistry.getSingleton(DefaultSingletonBeanRegistry.java:371)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.doGetBean(AbstractBeanFactory.java:344)
+	at org.springframework.beans.factory.support.AbstractBeanFactory.getBean(AbstractBeanFactory.java:203)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveBean(DefaultListableBeanFactory.java:1229)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.doResolveDependency(DefaultListableBeanFactory.java:1710)
+	at org.springframework.beans.factory.support.DefaultListableBeanFactory.resolveDependency(DefaultListableBeanFactory.java:1657)
+	at org.springframework.beans.factory.support.ConstructorResolver.resolveAutowiredArgument(ConstructorResolver.java:912)
+	at org.springframework.beans.factory.support.ConstructorResolver.createArgumentArray(ConstructorResolver.java:791)
+	... 111 common frames omitted
+Caused by: org.springframework.beans.BeanInstantiationException: Failed to instantiate [com.zaxxer.hikari.HikariDataSource]: Factory method 'dataSource' threw exception with message: 'url' must start with "jdbc"
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:183)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiateWithFactoryMethod(SimpleInstantiationStrategy.java:72)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.instantiate(SimpleInstantiationStrategy.java:152)
+	at org.springframework.beans.factory.support.ConstructorResolver.instantiate(ConstructorResolver.java:653)
+	... 125 common frames omitted
+Caused by: java.lang.IllegalArgumentException: 'url' must start with "jdbc"
+	at org.springframework.util.Assert.isTrue(Assert.java:117)
+	at org.springframework.boot.jdbc.DatabaseDriver.fromJdbcUrl(DatabaseDriver.java:304)
+	at org.springframework.boot.jdbc.autoconfigure.DataSourceProperties.findDriverClassName(DataSourceProperties.java:181)
+	at org.springframework.boot.jdbc.autoconfigure.DataSourceProperties.determineDriverClassName(DataSourceProperties.java:165)
+	at org.springframework.boot.jdbc.autoconfigure.PropertiesJdbcConnectionDetails.getDriverClassName(PropertiesJdbcConnectionDetails.java:39)
+	at org.springframework.boot.jdbc.autoconfigure.DataSourceConfiguration.createDataSource(DataSourceConfiguration.java:51)
+	at org.springframework.boot.jdbc.autoconfigure.DataSourceConfiguration$Hikari.dataSource(DataSourceConfiguration.java:116)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.springframework.beans.factory.support.SimpleInstantiationStrategy.lambda$instantiate$0(SimpleInstantiationStrategy.java:155)
+	... 128 common frames omitted
+2026-11-30 14:29:24.816 [main] INFO  [traceId=N/A] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.integration.BankingIntegrationTest]: BankingIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 14:29:24.820 [main] INFO  [traceId=N/A] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.integration.BankingIntegrationTest
+2026-11-30 14:29:24.821 [main] WARN  [traceId=N/A] o.s.test.context.TestContextManager - Caught exception while allowing TestExecutionListener [org.springframework.test.context.web.ServletTestExecutionListener] to prepare test instance [com.banking.banking_transaction_system.integration.BankingIntegrationTest@56b1e527]
+java.lang.IllegalStateException: ApplicationContext failure threshold (1) exceeded: skipping repeated attempt to load context for [WebMergedContextConfiguration@6b25ef1c testClass = com.banking.banking_transaction_system.integration.BankingIntegrationTest, locations = [], classes = [com.banking.banking_transaction_system.BankingTransactionSystemApplication], contextInitializerClasses = [], activeProfiles = [], propertySourceDescriptors = [], propertySourceProperties = ["org.springframework.boot.test.context.SpringBootTestContextBootstrapper=true"], contextCustomizers = [org.springframework.boot.test.context.PropertyMappingContextCustomizer@0, org.springframework.boot.test.context.filter.ExcludeFilterContextCustomizer@37f21974, org.springframework.boot.test.json.DuplicateJsonObjectContextCustomizerFactory$DuplicateJsonObjectContextCustomizer@63cd604c, org.springframework.boot.test.autoconfigure.OnFailureConditionReportContextCustomizerFactory$OnFailureConditionReportContextCustomizer@6a1d204a, org.springframework.test.context.support.DynamicPropertiesContextCustomizer@0, org.springframework.boot.webmvc.test.autoconfigure.WebDriverContextCustomizer@6e9319f, org.springframework.boot.web.server.context.SpringBootTestRandomPortContextCustomizer@389adf1d, org.springframework.boot.test.context.SpringBootTestAnnotation@675aaeb], resourceBasePath = "src/main/webapp", contextLoader = org.springframework.boot.test.context.SpringBootContextLoader, parent = null]
+	at org.springframework.test.context.cache.DefaultCacheAwareContextLoaderDelegate.loadContext(DefaultCacheAwareContextLoaderDelegate.java:157)
+	at org.springframework.test.context.support.DefaultTestContext.getApplicationContext(DefaultTestContext.java:128)
+	at org.springframework.test.context.web.ServletTestExecutionListener.setUpRequestContextIfNecessary(ServletTestExecutionListener.java:200)
+	at org.springframework.test.context.web.ServletTestExecutionListener.prepareTestInstance(ServletTestExecutionListener.java:139)
+	at org.springframework.test.context.TestContextManager.prepareTestInstance(TestContextManager.java:260)
+	at org.springframework.test.context.junit.jupiter.SpringExtension.postProcessTestInstance(SpringExtension.java:245)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$1(ClassBasedTestDescriptor.java:423)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.executeAndMaskThrowable(ClassBasedTestDescriptor.java:428)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$invokeTestInstancePostProcessors$0(ClassBasedTestDescriptor.java:422)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.accept(ForEachOps.java:184)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.stream.ReferencePipeline$2$1.accept(ReferencePipeline.java:179)
+	at java.base/java.util.stream.ReferencePipeline$3$1.accept(ReferencePipeline.java:197)
+	at java.base/java.util.ArrayList$ArrayListSpliterator.forEachRemaining(ArrayList.java:1708)
+	at java.base/java.util.stream.AbstractPipeline.copyInto(AbstractPipeline.java:509)
+	at java.base/java.util.stream.AbstractPipeline.wrapAndCopyInto(AbstractPipeline.java:499)
+	at java.base/java.util.stream.ForEachOps$ForEachOp.evaluateSequential(ForEachOps.java:151)
+	at java.base/java.util.stream.ForEachOps$ForEachOp$OfRef.evaluateSequential(ForEachOps.java:174)
+	at java.base/java.util.stream.AbstractPipeline.evaluate(AbstractPipeline.java:234)
+	at java.base/java.util.stream.ReferencePipeline.forEach(ReferencePipeline.java:596)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.invokeTestInstancePostProcessors(ClassBasedTestDescriptor.java:422)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$instantiateAndPostProcessTestInstance$0(ClassBasedTestDescriptor.java:334)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.instantiateAndPostProcessTestInstance(ClassBasedTestDescriptor.java:333)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$1(ClassBasedTestDescriptor.java:322)
+	at java.base/java.util.Optional.orElseGet(Optional.java:364)
+	at org.junit.jupiter.engine.descriptor.ClassBasedTestDescriptor.lambda$testInstancesProvider$0(ClassBasedTestDescriptor.java:321)
+	at org.junit.jupiter.engine.execution.TestInstancesProvider.getTestInstances(TestInstancesProvider.java:27)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.lambda$prepare$0(TestMethodTestDescriptor.java:127)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:126)
+	at org.junit.jupiter.engine.descriptor.TestMethodTestDescriptor.prepare(TestMethodTestDescriptor.java:70)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$prepare$0(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.prepare(NodeTestTask.java:144)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:110)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at java.base/java.util.ArrayList.forEach(ArrayList.java:1596)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.invokeAll(SameThreadHierarchicalTestExecutorService.java:42)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$2(NodeTestTask.java:180)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$1(NodeTestTask.java:166)
+	at org.junit.platform.engine.support.hierarchical.Node.around(Node.java:139)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.lambda$executeRecursively$0(NodeTestTask.java:164)
+	at org.junit.platform.engine.support.hierarchical.ThrowableCollector.execute(ThrowableCollector.java:74)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.executeRecursively(NodeTestTask.java:163)
+	at org.junit.platform.engine.support.hierarchical.NodeTestTask.execute(NodeTestTask.java:116)
+	at org.junit.platform.engine.support.hierarchical.SameThreadHierarchicalTestExecutorService.submit(SameThreadHierarchicalTestExecutorService.java:36)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestExecutor.execute(HierarchicalTestExecutor.java:52)
+	at org.junit.platform.engine.support.hierarchical.HierarchicalTestEngine.execute(HierarchicalTestEngine.java:58)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.executeEngine(EngineExecutionOrchestrator.java:256)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.failOrExecuteEngine(EngineExecutionOrchestrator.java:228)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:189)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:109)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.lambda$execute$0(EngineExecutionOrchestrator.java:66)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.withInterceptedStreams(EngineExecutionOrchestrator.java:168)
+	at org.junit.platform.launcher.core.EngineExecutionOrchestrator.execute(EngineExecutionOrchestrator.java:65)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:137)
+	at org.junit.platform.launcher.core.DefaultLauncher.execute(DefaultLauncher.java:126)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at org.junit.platform.launcher.core.InterceptingLauncher.lambda$execute$2(InterceptingLauncher.java:66)
+	at org.junit.platform.launcher.core.ClasspathAlignmentCheckingLauncherInterceptor.intercept(ClasspathAlignmentCheckingLauncherInterceptor.java:25)
+	at org.junit.platform.launcher.core.InterceptingLauncher.execute(InterceptingLauncher.java:65)
+	at org.junit.platform.launcher.core.DelegatingLauncher.execute(DelegatingLauncher.java:71)
+	at java.base/jdk.internal.reflect.DirectMethodHandleAccessor.invoke(DirectMethodHandleAccessor.java:103)
+	at java.base/java.lang.reflect.Method.invoke(Method.java:580)
+	at org.apache.maven.surefire.api.util.ReflectionUtils.invokeMethodWithArray(ReflectionUtils.java:125)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.executeWithCancellationToken(LauncherAdapter.java:68)
+	at org.apache.maven.surefire.junitplatform.LauncherAdapter.execute(LauncherAdapter.java:54)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.execute(JUnitPlatformProvider.java:334)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invokeAllTests(JUnitPlatformProvider.java:304)
+	at org.apache.maven.surefire.junitplatform.JUnitPlatformProvider.invoke(JUnitPlatformProvider.java:251)
+	at org.apache.maven.surefire.booter.ForkedBooter.runSuitesInProcess(ForkedBooter.java:409)
+	at org.apache.maven.surefire.booter.ForkedBooter.execute(ForkedBooter.java:190)
+	at org.apache.maven.surefire.booter.ForkedBooter.run(ForkedBooter.java:547)
+	at org.apache.maven.surefire.booter.ForkedBooter.main(ForkedBooter.java:535)
+2026-11-30 14:29:24.828 [main] INFO  [traceId=N/A] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.controller.AccountControllerTest]: AccountControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 14:29:24.838 [main] INFO  [traceId=N/A] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.controller.AccountControllerTest
+2026-11-30 14:29:24.840 [main] INFO  [traceId=N/A] o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+2026-11-30 14:29:24.855 [main] INFO  [traceId=N/A] c.b.b.c.AccountControllerTest - Starting AccountControllerTest using Java 21.0.13.1 with PID 51218 (started by shashwat in /Users/shashwat/Documents/banking-transaction-system)
+2026-11-30 14:29:24.855 [main] DEBUG [traceId=N/A] c.b.b.c.AccountControllerTest - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-11-30 14:29:24.855 [main] INFO  [traceId=N/A] c.b.b.c.AccountControllerTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-30 14:29:25.439 [main] DEBUG [traceId=N/A] c.b.b.c.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-11-30 14:29:25.442 [main] INFO  [traceId=N/A] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-30 14:29:25.442 [main] INFO  [traceId=N/A] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-30 14:29:25.443 [main] INFO  [traceId=N/A] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 1 ms
+2026-11-30 14:29:25.453 [main] INFO  [traceId=N/A] c.b.b.c.AccountControllerTest - Started AccountControllerTest in 0.613 seconds (process running for 1.557)
+2026-11-30 14:29:25.472 [main] INFO  [traceId=f32734ec] c.b.b.c.RequestCorrelationFilter - Incoming HTTP GET request to /api/accounts/9999999999
+2026-11-30 14:29:25.486 [main] WARN  [traceId=f32734ec] c.b.b.e.GlobalExceptionHandler - Account not found error: Account not found
+2026-11-30 14:29:25.504 [main] INFO  [traceId=f32734ec] c.b.b.c.RequestCorrelationFilter - Completed HTTP GET /api/accounts/9999999999 with status 404 in 32 ms
+2026-11-30 14:29:25.521 [main] INFO  [traceId=65da938d] c.b.b.c.RequestCorrelationFilter - Incoming HTTP POST request to /api/accounts/transfer
+2026-11-30 14:29:25.534 [main] WARN  [traceId=65da938d] c.b.b.e.GlobalExceptionHandler - Idempotency conflict: Idempotency key already used for a different request.
+2026-11-30 14:29:25.535 [main] INFO  [traceId=65da938d] c.b.b.c.RequestCorrelationFilter - Completed HTTP POST /api/accounts/transfer with status 409 in 14 ms
+2026-11-30 14:29:25.540 [main] INFO  [traceId=97a1fe33] c.b.b.c.RequestCorrelationFilter - Incoming HTTP GET request to /api/accounts/1000000001
+2026-11-30 14:29:25.543 [main] INFO  [traceId=97a1fe33] c.b.b.c.RequestCorrelationFilter - Completed HTTP GET /api/accounts/1000000001 with status 200 in 3 ms
+2026-11-30 14:29:25.547 [main] INFO  [traceId=9dd42e2e] c.b.b.c.RequestCorrelationFilter - Incoming HTTP POST request to /api/accounts/transfer
+2026-11-30 14:29:25.549 [main] INFO  [traceId=9dd42e2e] c.b.b.c.RequestCorrelationFilter - Completed HTTP POST /api/accounts/transfer with status 200 in 2 ms
+2026-11-30 14:29:25.553 [main] INFO  [traceId=6d366025] c.b.b.c.RequestCorrelationFilter - Incoming HTTP POST request to /api/accounts/withdraw
+2026-11-30 14:29:25.556 [main] WARN  [traceId=6d366025] c.b.b.e.GlobalExceptionHandler - Business rule violation - Insufficient balance: Insufficient balance
+2026-11-30 14:29:25.557 [main] INFO  [traceId=6d366025] c.b.b.c.RequestCorrelationFilter - Completed HTTP POST /api/accounts/withdraw with status 400 in 4 ms
+2026-11-30 14:29:25.678 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1000000001, toAccount=1000000002, amount=2000.00, idempotencyKey=key-conflict
+2026-11-30 14:29:25.678 [main] WARN  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Idempotency violation: key=key-conflict reused with different payload
+2026-11-30 14:29:25.690 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Creating account for customerId=99
+2026-11-30 14:29:25.692 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Creating account for customerId=1
+2026-11-30 14:29:25.692 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Successfully created account=1193226973 for customerId=1
+2026-11-30 14:29:25.696 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing DEPOSIT: account=1000000001, amount=2500.00
+2026-11-30 14:29:25.697 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - DEPOSIT completed: account=1000000001, newBalance=12500.00, durationMs=1
+2026-11-30 14:29:25.699 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing WITHDRAWAL: account=1000000001, amount=15000.00
+2026-11-30 14:29:25.700 [main] WARN  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Withdrawal rejected: account=1000000001, balance=10000.00, requestedAmount=15000.00
+2026-11-30 14:29:25.702 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1000000001, toAccount=1000000002, amount=1000.00, idempotencyKey=key-replay
+2026-11-30 14:29:25.702 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Idempotent request detected for key=key-replay. Returning cached response.
+2026-11-30 14:29:25.704 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1000000001, toAccount=1000000001, amount=500.00, idempotencyKey=key-same
+2026-11-30 14:29:25.706 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing WITHDRAWAL: account=1000000001, amount=3000.00
+2026-11-30 14:29:25.706 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - WITHDRAWAL completed: account=1000000001, newBalance=7000.00, durationMs=0
+2026-11-30 14:29:25.707 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing DEPOSIT: account=1000000001, amount=500.00
+2026-11-30 14:29:25.707 [main] WARN  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Deposit rejected: account=1000000001 is BLOCKED
+2026-11-30 14:29:25.709 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1000000002, toAccount=1000000001, amount=1000.00, idempotencyKey=key-1
+2026-11-30 14:29:25.709 [main] DEBUG [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Acquiring locks deterministically: first=1000000001, second=1000000002
+2026-11-30 14:29:25.709 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - TRANSFER completed: fromAccount=1000000002, toAccount=1000000001, amount=1000.00, durationMs=0
+2026-11-30 15:02:47.416 [background-preinit] INFO  [traceId=N/A] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-11-30 15:02:47.429 [main] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplicationTests - Starting BankingTransactionSystemApplicationTests using Java 21.0.13.1 with PID 52974 (started by shashwat in /Users/shashwat/Documents/banking-transaction-system)
+2026-11-30 15:02:47.430 [main] DEBUG [traceId=N/A] c.b.b.BankingTransactionSystemApplicationTests - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-11-30 15:02:47.430 [main] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplicationTests - No active profile set, falling back to 1 default profile: "default"
+2026-11-30 15:02:47.638 [main] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30 15:02:47.658 [main] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 16 ms. Found 4 JPA repository interfaces.
+2026-11-30 15:02:47.806 [main] INFO  [traceId=N/A] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-30 15:02:47.832 [main] INFO  [traceId=N/A] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-11-30 15:02:47.979 [main] INFO  [traceId=N/A] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-30 15:02:47.992 [main] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-30 15:02:48.082 [main] INFO  [traceId=N/A] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@3601549f
+2026-11-30 15:02:48.083 [main] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-30 15:02:48.124 [main] INFO  [traceId=N/A] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
 	Database JDBC URL [jdbc:postgresql://localhost:5432/banking_system]
 	Database driver: PostgreSQL JDBC Driver
 	Database dialect: PostgreSQLDialect
@@ -30,15 +471,115 @@
 	Pool: DataSourceConnectionProvider
 	Minimum pool size: undefined/unknown
 	Maximum pool size: undefined/unknown
-2026-11-29 21:48:27.389 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
-2026-11-29 21:48:27.445 [restartedMain] INFO  [traceId=N/A] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
-2026-11-29 21:48:27.473 [restartedMain] INFO  [traceId=N/A] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
-2026-11-29 21:48:27.759 [restartedMain] WARN  [traceId=N/A] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
-2026-11-29 21:48:27.878 [restartedMain] INFO  [traceId=N/A] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
-2026-11-29 21:48:27.885 [restartedMain] INFO  [traceId=N/A] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
-2026-11-29 21:48:27.887 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 1.82 seconds (process running for 2.349)
-2026-11-29 21:48:31.320 [SpringApplicationShutdownHook] INFO  [traceId=N/A] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
-2026-11-29 21:48:31.325 [tomcat-shutdown] INFO  [traceId=N/A] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
-2026-11-29 21:48:31.328 [SpringApplicationShutdownHook] INFO  [traceId=N/A] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
-2026-11-29 21:48:31.330 [SpringApplicationShutdownHook] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
-2026-11-29 21:48:31.331 [SpringApplicationShutdownHook] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-11-30 15:02:48.484 [main] INFO  [traceId=N/A] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-30 15:02:48.541 [main] INFO  [traceId=N/A] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 15:02:48.571 [main] INFO  [traceId=N/A] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-30 15:02:48.887 [main] WARN  [traceId=N/A] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-30 15:02:49.020 [main] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplicationTests - Started BankingTransactionSystemApplicationTests in 1.725 seconds (process running for 2.147)
+2026-11-30 15:02:49.259 [main] INFO  [traceId=N/A] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.integration.BankingIntegrationTest]: BankingIntegrationTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 15:02:49.262 [main] INFO  [traceId=N/A] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.integration.BankingIntegrationTest
+2026-11-30 15:02:49.335 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Creating account for customerId=4
+2026-11-30 15:02:49.344 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Successfully created account=1593242822 for customerId=4
+2026-11-30 15:02:49.344 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Creating account for customerId=4
+2026-11-30 15:02:49.346 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Successfully created account=1633441620 for customerId=4
+2026-11-30 15:02:49.346 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing DEPOSIT: account=1593242822, amount=1000.00
+2026-11-30 15:02:49.358 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - DEPOSIT completed: account=1593242822, newBalance=11000.00, durationMs=12
+2026-11-30 15:02:49.358 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing WITHDRAWAL: account=1593242822, amount=500.00
+2026-11-30 15:02:49.365 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - WITHDRAWAL completed: account=1593242822, newBalance=10500.00, durationMs=7
+2026-11-30 15:02:49.366 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1593242822, toAccount=1633441620, amount=2500.00, idempotencyKey=it-key-388298
+2026-11-30 15:02:49.370 [main] DEBUG [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Acquiring locks deterministically: first=1593242822, second=1633441620
+2026-11-30 15:02:49.375 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - TRANSFER completed: fromAccount=1593242822, toAccount=1633441620, amount=2500.00, durationMs=9
+2026-11-30 15:02:49.392 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1593242822, toAccount=1633441620, amount=2500.00, idempotencyKey=it-key-388298
+2026-11-30 15:02:49.394 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Idempotent request detected for key=it-key-388298. Returning cached response.
+2026-11-30 15:02:49.399 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1593242822, toAccount=1633441620, amount=9999.00, idempotencyKey=it-key-388298
+2026-11-30 15:02:49.400 [main] WARN  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Idempotency violation: key=it-key-388298 reused with different payload
+2026-11-30 15:02:49.420 [main] INFO  [traceId=N/A] o.s.t.c.s.AnnotationConfigContextLoaderUtils - Could not detect default configuration classes for test class [com.banking.banking_transaction_system.controller.AccountControllerTest]: AccountControllerTest does not declare any static, non-private, non-final, nested classes annotated with @Configuration.
+2026-11-30 15:02:49.430 [main] INFO  [traceId=N/A] o.s.b.t.c.SpringBootTestContextBootstrapper - Found @SpringBootConfiguration com.banking.banking_transaction_system.BankingTransactionSystemApplication for test class com.banking.banking_transaction_system.controller.AccountControllerTest
+2026-11-30 15:02:49.433 [main] INFO  [traceId=N/A] o.s.b.d.r.RestartApplicationListener - Restart disabled due to context in which it is running
+2026-11-30 15:02:49.443 [main] INFO  [traceId=N/A] c.b.b.c.AccountControllerTest - Starting AccountControllerTest using Java 21.0.13.1 with PID 52974 (started by shashwat in /Users/shashwat/Documents/banking-transaction-system)
+2026-11-30 15:02:49.443 [main] DEBUG [traceId=N/A] c.b.b.c.AccountControllerTest - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-11-30 15:02:49.443 [main] INFO  [traceId=N/A] c.b.b.c.AccountControllerTest - No active profile set, falling back to 1 default profile: "default"
+2026-11-30 15:02:49.629 [main] DEBUG [traceId=N/A] c.b.b.c.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-11-30 15:02:49.630 [main] INFO  [traceId=N/A] o.s.b.t.m.w.SpringBootMockServletContext - Initializing Spring TestDispatcherServlet ''
+2026-11-30 15:02:49.630 [main] INFO  [traceId=N/A] o.s.t.w.s.TestDispatcherServlet - Initializing Servlet ''
+2026-11-30 15:02:49.631 [main] INFO  [traceId=N/A] o.s.t.w.s.TestDispatcherServlet - Completed initialization in 0 ms
+2026-11-30 15:02:49.639 [main] INFO  [traceId=N/A] c.b.b.c.AccountControllerTest - Started AccountControllerTest in 0.206 seconds (process running for 2.767)
+2026-11-30 15:02:49.657 [main] INFO  [traceId=6c919094] c.b.b.c.RequestCorrelationFilter - Incoming HTTP GET request to /api/accounts/9999999999
+2026-11-30 15:02:49.676 [main] WARN  [traceId=6c919094] c.b.b.e.GlobalExceptionHandler - Account not found error: Account not found
+2026-11-30 15:02:49.698 [main] INFO  [traceId=6c919094] c.b.b.c.RequestCorrelationFilter - Completed HTTP GET /api/accounts/9999999999 with status 404 in 41 ms
+2026-11-30 15:02:49.718 [main] INFO  [traceId=0f843d3c] c.b.b.c.RequestCorrelationFilter - Incoming HTTP POST request to /api/accounts/transfer
+2026-11-30 15:02:49.734 [main] WARN  [traceId=0f843d3c] c.b.b.e.GlobalExceptionHandler - Idempotency conflict: Idempotency key already used for a different request.
+2026-11-30 15:02:49.735 [main] INFO  [traceId=0f843d3c] c.b.b.c.RequestCorrelationFilter - Completed HTTP POST /api/accounts/transfer with status 409 in 17 ms
+2026-11-30 15:02:49.741 [main] INFO  [traceId=261a5659] c.b.b.c.RequestCorrelationFilter - Incoming HTTP GET request to /api/accounts/1000000001
+2026-11-30 15:02:49.744 [main] INFO  [traceId=261a5659] c.b.b.c.RequestCorrelationFilter - Completed HTTP GET /api/accounts/1000000001 with status 200 in 3 ms
+2026-11-30 15:02:49.751 [main] INFO  [traceId=8a2be1a0] c.b.b.c.RequestCorrelationFilter - Incoming HTTP POST request to /api/accounts/transfer
+2026-11-30 15:02:49.753 [main] INFO  [traceId=8a2be1a0] c.b.b.c.RequestCorrelationFilter - Completed HTTP POST /api/accounts/transfer with status 200 in 2 ms
+2026-11-30 15:02:49.758 [main] INFO  [traceId=9ae70daf] c.b.b.c.RequestCorrelationFilter - Incoming HTTP POST request to /api/accounts/withdraw
+2026-11-30 15:02:49.762 [main] WARN  [traceId=9ae70daf] c.b.b.e.GlobalExceptionHandler - Business rule violation - Insufficient balance: Insufficient balance
+2026-11-30 15:02:49.762 [main] INFO  [traceId=9ae70daf] c.b.b.c.RequestCorrelationFilter - Completed HTTP POST /api/accounts/withdraw with status 400 in 4 ms
+2026-11-30 15:02:49.889 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1000000001, toAccount=1000000002, amount=2000.00, idempotencyKey=key-conflict
+2026-11-30 15:02:49.890 [main] WARN  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Idempotency violation: key=key-conflict reused with different payload
+2026-11-30 15:02:49.893 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Creating account for customerId=99
+2026-11-30 15:02:49.895 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Creating account for customerId=1
+2026-11-30 15:02:49.895 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Successfully created account=1842321208 for customerId=1
+2026-11-30 15:02:49.898 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing DEPOSIT: account=1000000001, amount=2500.00
+2026-11-30 15:02:49.899 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - DEPOSIT completed: account=1000000001, newBalance=12500.00, durationMs=1
+2026-11-30 15:02:49.900 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing WITHDRAWAL: account=1000000001, amount=15000.00
+2026-11-30 15:02:49.900 [main] WARN  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Withdrawal rejected: account=1000000001, balance=10000.00, requestedAmount=15000.00
+2026-11-30 15:02:49.902 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1000000001, toAccount=1000000002, amount=1000.00, idempotencyKey=key-replay
+2026-11-30 15:02:49.902 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Idempotent request detected for key=key-replay. Returning cached response.
+2026-11-30 15:02:49.904 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1000000001, toAccount=1000000001, amount=500.00, idempotencyKey=key-same
+2026-11-30 15:02:49.905 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing WITHDRAWAL: account=1000000001, amount=3000.00
+2026-11-30 15:02:49.905 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - WITHDRAWAL completed: account=1000000001, newBalance=7000.00, durationMs=0
+2026-11-30 15:02:49.907 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing DEPOSIT: account=1000000001, amount=500.00
+2026-11-30 15:02:49.907 [main] WARN  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Deposit rejected: account=1000000001 is BLOCKED
+2026-11-30 15:02:49.909 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Processing TRANSFER: fromAccount=1000000002, toAccount=1000000001, amount=1000.00, idempotencyKey=key-1
+2026-11-30 15:02:49.909 [main] DEBUG [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - Acquiring locks deterministically: first=1000000001, second=1000000002
+2026-11-30 15:02:49.909 [main] INFO  [traceId=N/A] c.b.b.s.impl.AccountServiceImpl - TRANSFER completed: fromAccount=1000000002, toAccount=1000000001, amount=1000.00, durationMs=0
+2026-11-30 15:02:49.953 [SpringApplicationShutdownHook] INFO  [traceId=N/A] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 15:02:49.954 [SpringApplicationShutdownHook] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-30 15:02:49.956 [SpringApplicationShutdownHook] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
+2026-11-30 15:04:58.157 [background-preinit] INFO  [traceId=N/A] o.h.validator.internal.util.Version - HV000001: Hibernate Validator 9.1.6.Final
+2026-11-30 15:04:58.200 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Starting BankingTransactionSystemApplication using Java 21.0.13.1 with PID 54028 (/Users/shashwat/Documents/banking-transaction-system/target/classes started by shashwat in /Users/shashwat/Documents/banking-transaction-system)
+2026-11-30 15:04:58.201 [restartedMain] DEBUG [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Running with Spring Boot v4.2.0, Spring v7.1.0
+2026-11-30 15:04:58.202 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - No active profile set, falling back to 1 default profile: "default"
+2026-11-30 15:04:58.244 [restartedMain] INFO  [traceId=N/A] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - Devtools property defaults active! Set 'spring.devtools.add-properties' to 'false' to disable
+2026-11-30 15:04:58.244 [restartedMain] INFO  [traceId=N/A] o.s.b.d.e.DevToolsPropertyDefaultsPostProcessor - For additional web related logging consider setting the 'logging.level.web' property to 'DEBUG'
+2026-11-30 15:04:58.618 [restartedMain] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Bootstrapping Spring Data JPA repositories in DEFAULT mode.
+2026-11-30 15:04:58.645 [restartedMain] INFO  [traceId=N/A] o.s.d.r.c.RepositoryConfigurationDelegate - Finished Spring Data repository scanning in 22 ms. Found 4 JPA repository interfaces.
+2026-11-30 15:04:58.865 [restartedMain] INFO  [traceId=N/A] o.s.boot.tomcat.TomcatWebServer - Tomcat initialized with port 8080 (http)
+2026-11-30 15:04:58.870 [restartedMain] INFO  [traceId=N/A] o.a.coyote.http11.Http11NioProtocol - Initializing ProtocolHandler ["http-nio-8080"]
+2026-11-30 15:04:58.871 [restartedMain] INFO  [traceId=N/A] o.a.catalina.core.StandardService - Starting service [Tomcat]
+2026-11-30 15:04:58.871 [restartedMain] INFO  [traceId=N/A] o.a.catalina.core.StandardEngine - Starting Servlet engine: [Apache Tomcat/11.0.27]
+2026-11-30 15:04:58.884 [restartedMain] INFO  [traceId=N/A] o.s.b.w.c.s.WebApplicationContextInitializer - Root WebApplicationContext: initialization completed in 639 ms
+2026-11-30 15:04:58.905 [restartedMain] DEBUG [traceId=N/A] c.b.b.c.RequestCorrelationFilter - Filter 'requestCorrelationFilter' configured for use
+2026-11-30 15:04:58.953 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.jpa - HHH008540: Processing PersistenceUnitInfo [name: default]
+2026-11-30 15:04:58.983 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.core - HHH000001: Hibernate ORM core version 7.4.15.Final
+2026-11-30 15:04:59.149 [restartedMain] INFO  [traceId=N/A] o.s.o.j.p.SpringPersistenceUnitInfo - No LoadTimeWeaver setup: ignoring JPA class transformer
+2026-11-30 15:04:59.168 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Starting...
+2026-11-30 15:04:59.235 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.pool.HikariPool - HikariPool-1 - Added connection org.postgresql.jdbc.PgConnection@790be37e
+2026-11-30 15:04:59.236 [restartedMain] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Start completed.
+2026-11-30 15:04:59.267 [restartedMain] INFO  [traceId=N/A] o.hibernate.orm.connections.pooling - HHH10001005: Database info:
+	Database JDBC URL [jdbc:postgresql://localhost:5432/banking_system]
+	Database driver: PostgreSQL JDBC Driver
+	Database dialect: PostgreSQLDialect
+	Database version: 18.4
+	Default catalog/schema: banking_system/public
+	Autocommit mode: undefined/unknown
+	Isolation level: READ_COMMITTED [default READ_COMMITTED]
+	JDBC fetch size: none
+	Pool: DataSourceConnectionProvider
+	Minimum pool size: undefined/unknown
+	Maximum pool size: undefined/unknown
+2026-11-30 15:04:59.680 [restartedMain] INFO  [traceId=N/A] org.hibernate.orm.core - HHH000489: No JTA platform available (set 'hibernate.transaction.jta.platform' to enable JTA platform integration)
+2026-11-30 15:04:59.727 [restartedMain] INFO  [traceId=N/A] o.s.o.j.LocalContainerEntityManagerFactoryBean - Initialized JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 15:04:59.759 [restartedMain] INFO  [traceId=N/A] o.s.d.j.r.q.QueryEnhancerFactories - Hibernate is in classpath; If applicable, HQL parser will be used.
+2026-11-30 15:05:00.046 [restartedMain] WARN  [traceId=N/A] o.s.b.j.a.JpaBaseConfiguration$JpaWebConfiguration - spring.jpa.open-in-view is enabled by default. Therefore, database queries may be performed during view rendering. Explicitly configure spring.jpa.open-in-view to disable this warning
+2026-11-30 15:05:00.171 [restartedMain] INFO  [traceId=N/A] o.a.coyote.http11.Http11NioProtocol - Starting ProtocolHandler ["http-nio-8080"]
+2026-11-30 15:05:00.178 [restartedMain] INFO  [traceId=N/A] o.s.boot.tomcat.TomcatWebServer - Tomcat started on port 8080 (http) with context path '/'
+2026-11-30 15:05:00.180 [restartedMain] INFO  [traceId=N/A] c.b.b.BankingTransactionSystemApplication - Started BankingTransactionSystemApplication in 2.327 seconds (process running for 2.717)
+2026-11-30 15:05:09.623 [SpringApplicationShutdownHook] INFO  [traceId=N/A] o.s.boot.tomcat.GracefulShutdown - Commencing graceful shutdown. Waiting for active requests to complete
+2026-11-30 15:05:09.628 [tomcat-shutdown] INFO  [traceId=N/A] o.s.boot.tomcat.GracefulShutdown - Graceful shutdown complete
+2026-11-30 15:05:09.630 [SpringApplicationShutdownHook] INFO  [traceId=N/A] o.s.o.j.LocalContainerEntityManagerFactoryBean - Closing JPA EntityManagerFactory for persistence unit 'default'
+2026-11-30 15:05:09.631 [SpringApplicationShutdownHook] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown initiated...
+2026-11-30 15:05:09.633 [SpringApplicationShutdownHook] INFO  [traceId=N/A] com.zaxxer.hikari.HikariDataSource - HikariPool-1 - Shutdown completed.
