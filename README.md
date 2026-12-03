@@ -100,25 +100,21 @@ src
 
 ### Completed
 
-- Account Management
-- Deposit API
-- Withdraw API
-- Transfer API
-- Transaction Recording
-- Transaction History API
-- Exception Handling
+- Account Management & Customer CRUD
+- Deposit, Withdraw & Transfer APIs
+- Transaction Recording & History API
+- Idempotency & Duplicate Transaction Prevention
+- Concurrency Handling (`ExecutorService` + `CompletableFuture`)
+- Pessimistic Database Locking & Deadlock Prevention
+- Structured Logging (SLF4J + MDC) & Custom Exceptions
+- Unit, Integration & Concurrency Stress Tests + Load Simulator
 
 ### Planned
 
-- Idempotency
-- Duplicate Transaction Prevention
-- Concurrency Handling
-- Database Locking
-- Structured Logging
-- Unit & Integration Testing
-- Performance Testing
-- SQL Optimization
-- Documentation & Architecture Diagrams
+- SQL Reports, Indexes & `EXPLAIN ANALYZE`
+- 50,000-Transaction Performance Testing (1/5/10/20 threads)
+- Architecture & ER Diagrams
+- Final Refactoring & Design Documentation
 
 ---
 
@@ -129,4 +125,9 @@ src
 - ✅ Day 3 – Transfer API, Business Validations, Exception Handling
 - ✅ Day 4 – Transaction Module & Transaction History
 - ✅ Day 5 – Idempotency & Duplicate Transaction Handling
-- ✅ Day 6 – Concurrency Handling & Database Locking
+- ✅ Day 6 – Concurrency Implementation (`ExecutorService`)
+- ✅ Day 7 – Database Locking (`Pessimistic Locking`) & Deadlock Prevention
+- ✅ Day 8 – Structured Logging & Custom Exceptions
+- ✅ Day 9 – Unit Tests & Integration Tests
+- ✅ Day 10 – Concurrency Tests & Load Simulator
+- ⏳ Day 11 – SQL Reports, Indexes & `EXPLAIN ANALYZE`
