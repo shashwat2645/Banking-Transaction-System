@@ -69,7 +69,17 @@ src
 
 | Method | Endpoint | Description |
 |--------|----------|-------------|
-| GET | `/transactions` | Get all transactions |
+| GET | `/api/transactions` | Get all transactions |
+
+### Report & Analytics APIs (UI-Ready)
+
+| Method | Endpoint | Description |
+|--------|----------|-------------|
+| GET | `/api/reports/summary` | System-wide KPIs (customers, accounts, balances, transaction stats) |
+| GET | `/api/reports/daily-transactions?days=30` | Daily transaction volume and count grouped by type & status |
+| GET | `/api/reports/breakdown` | Transaction count & volume breakdown by type & status |
+| GET | `/api/reports/top-accounts?limit=10` | Top accounts ranked by transaction volume |
+| GET | `/api/reports/transactions` | Paginated & filterable transaction search (`accountNumber`, `type`, `status`, `from`, `to`, `page`, `size`) |
 
 ---
 
@@ -108,10 +118,10 @@ src
 - Pessimistic Database Locking & Deadlock Prevention
 - Structured Logging (SLF4J + MDC) & Custom Exceptions
 - Unit, Integration & Concurrency Stress Tests + Load Simulator
+- SQL Reports, Database Indexes, `EXPLAIN ANALYZE` & CORS for UI
 
 ### Planned
 
-- SQL Reports, Indexes & `EXPLAIN ANALYZE`
 - 50,000-Transaction Performance Testing (1/5/10/20 threads)
 - Architecture & ER Diagrams
 - Final Refactoring & Design Documentation
@@ -130,4 +140,4 @@ src
 - ✅ Day 8 – Structured Logging & Custom Exceptions
 - ✅ Day 9 – Unit Tests & Integration Tests
 - ✅ Day 10 – Concurrency Tests & Load Simulator
-- ⏳ Day 11 – SQL Reports, Indexes & `EXPLAIN ANALYZE`
+- ✅ Day 11 – SQL Reports, Indexes, `EXPLAIN ANALYZE` & UI-Ready Report APIs
